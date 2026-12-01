@@ -4,6 +4,15 @@ An agent skill that turns a recorded job interview into an honest, timestamped r
 
 Transcription runs **locally** on your Mac with [mlx-whisper](https://github.com/ml-explore/mlx-examples/tree/main/whisper), so the recording never leaves your machine.
 
+> [!TIP]
+> **Quickest setup: let your agent do it.** Paste this into Claude Code, Codex, Cursor or any agent that can run shell commands:
+>
+> ```
+> Follow https://github.com/prateek-mehra/interview-review-skill/blob/main/AGENTS.md to set up the interview-review skill.
+> ```
+>
+> The agent checks your Mac, installs the skill and its dependencies (asking first), verifies everything, and registers the skill. Add *"then review ~/Downloads/round1.mp3"* to go straight into a review.
+
 ## What you get
 
 For each interview, in `interviews/<slug>/`:
@@ -47,6 +56,8 @@ That's about **11× faster than real time**. Roughly:
 Times for other lengths are scaled from the measured run. Newer chips (M2/M3/M4, Pro/Max) should be faster. Reading the transcript and writing the review takes the agent a few more minutes.
 
 ## Install
+
+Easiest: point your agent at [`AGENTS.md`](AGENTS.md) (see the tip above). To do it by hand:
 
 ### 1. Get the skill
 
@@ -112,7 +123,8 @@ On Intel Macs, Linux or Windows, swap the transcription step for [`faster-whispe
 ## Layout
 
 ```
-SKILL.md                      # instructions the agent follows
+AGENTS.md                     # agent-driven setup: check, install, verify, register
+SKILL.md                      # instructions the agent follows for each review
 scripts/transcribe_interview.py
 requirements.txt
 ```
